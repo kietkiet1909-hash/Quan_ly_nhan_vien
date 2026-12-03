@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+DirectoryIndex public/front-controller.php
+
+# Block private project directories and dotfiles before routing.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(app|config|database|routes|resources|storage|scripts|tests)(/|$) - [F,L,NC]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ public/front-controller.php [QSA,L]
