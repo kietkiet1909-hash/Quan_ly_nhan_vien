@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # PeopleDesk — quản lý nhân sự và chi phí
 
 Ứng dụng PHP MVC thuần, PDO/MySQL/MariaDB, giao diện responsive và đăng nhập bằng session. Front controller hiện dùng `public/front-controller.php`, được rewrite qua `.htaccess`.
@@ -62,3 +63,6 @@ Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 Đã kiểm tra PHP syntax, import `database/schema.sql` vào database tạm, truy vấn dashboard/budget bằng fixture trong transaction rollback, phạm vi dữ liệu nhân viên và ẩn lương, trang `/expenses`, `/approvals`, `/budgets` cùng asset trên Apache local. Dữ liệu fixture được rollback; database cài mới không có tài khoản hoặc hồ sơ mẫu.
 
 Sao lưu/khôi phục database bằng `mysqldump`/`mysql` với `DB_PORT` đúng cấu hình; lưu bản backup ngoài thư mục Apache.
+=======
+# Quan_ly_nhan_vien
+>>>>>>> 145bff5209a42d118dccfd6b840e3bb9e9b3ae6b
