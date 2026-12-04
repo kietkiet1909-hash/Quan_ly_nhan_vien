@@ -1,5 +1,8 @@
 <?php
-$old = $_SESSION['_old'] ?? [];
+$employee = isset($employee) && is_array($employee) ? $employee : [];
+$departments = isset($departments) && is_array($departments) ? $departments : [];
+$positions = isset($positions) && is_array($positions) ? $positions : [];
+$old = isset($_SESSION['_old']) && is_array($_SESSION['_old']) ? $_SESSION['_old'] : [];
 unset($_SESSION['_old']);
 $values = array_merge($employee, $old);
 $editing = !empty($employee['id']);

@@ -1,4 +1,15 @@
 <?php
+$stats = isset($stats) && is_array($stats) ? $stats : [];
+$stats += [
+    'employees' => 0,
+    'working' => 0,
+    'new_this_month' => 0,
+    'departments' => 0,
+    'expiring_contracts' => 0,
+    'pending_leave' => 0,
+    'by_department' => [],
+];
+$byDepartment = is_array($stats['by_department']) ? $stats['by_department'] : [];
 ob_start();
 ?>
 <div class="page-heading"><div><div class="eyebrow">TỔNG QUAN</div><h1>Chào mừng, <?= e(current_user()['name']) ?> <span class="wave">✦</span></h1><p class="muted">Tình hình nhân sự được cập nhật theo dữ liệu hệ thống.</p></div><?php if (can('employees.create')): ?><a class="button button-primary" href="<?= e(url('employees/form')) ?>">＋ Thêm nhân viên</a><?php endif; ?></div>
@@ -10,8 +21,8 @@ ob_start();
 </section>
 <div class="dashboard-grid">
     <section class="panel department-panel"><div class="panel-heading"><div><h2>Nhân sự theo phòng ban</h2><p class="muted">Phân bổ nhân viên hiện tại</p></div><?php if (can('departments.manage')): ?><a class="text-link" href="<?= e(url('departments')) ?>">Xem phòng ban →</a><?php endif; ?></div>
-        <?php if (!$stats['by_department']): ?><div class="empty-state"><span>▦</span><strong>Chưa có dữ liệu nhân sự</strong><p>Thêm hồ sơ nhân viên để xem thống kê.</p></div><?php else: $max = max(array_column($stats['by_department'], 'total')); ?>
-            <div class="bar-list"><?php foreach ($stats['by_department'] as $item): ?><div class="bar-row"><div class="bar-label"><span><?= e($item['name']) ?></span><strong><?= (int) $item['total'] ?></strong></div><div class="bar-track"><span style="width:<?= (int) round(((int) $item['total'] / max(1, (int) $max)) * 100) ?>%"></span></div></div><?php endforeach; ?></div>
+        <?php if (!$byDepartment): ?><div class="empty-state"><span>▦</span><strong>Chưa có dữ liệu nhân sự</strong><p>Thêm hồ sơ nhân viên để xem thống kê.</p></div><?php else: $max = max(array_column($byDepartment, 'total')); ?>
+            <div class="bar-list"><?php foreach ($byDepartment as $item): ?><div class="bar-row"><div class="bar-label"><span><?= e($item['name']) ?></span><strong><?= (int) $item['total'] ?></strong></div><div class="bar-track"><span style="width:<?= (int) round(((int) $item['total'] / max(1, (int) $max)) * 100) ?>%"></span></div></div><?php endforeach; ?></div>
         <?php endif; ?>
     </section>
     <section class="panel attention-panel"><div class="panel-heading"><div><h2>Cần lưu ý</h2><p class="muted">Các đầu việc cần theo dõi</p></div><span class="more-dots">···</span></div>

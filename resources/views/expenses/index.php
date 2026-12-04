@@ -1,5 +1,41 @@
 <?php
 use App\Controllers\ExpenseController;
+$dashboard = isset($dashboard) && is_array($dashboard) ? $dashboard : [];
+$dashboard += [
+    'period' => date('Y-m'),
+    'budget_percent' => null,
+    'total' => 0,
+    'budget' => [],
+    'change_percent' => null,
+    'headcount' => 0,
+    'payroll' => [],
+    'costs' => [],
+    'average' => 0,
+    'trend' => [],
+    'categories' => [],
+    'departments' => [],
+    'employees' => [],
+];
+$dashboard['budget'] = is_array($dashboard['budget']) ? $dashboard['budget'] : [];
+$dashboard['budget'] += ['amount' => 0, 'company' => 0, 'departments' => 0, 'annual' => 0];
+$dashboard['payroll'] = is_array($dashboard['payroll']) ? $dashboard['payroll'] : [];
+$dashboard['payroll'] += ['base_salary' => 0, 'allowance' => 0, 'bonus' => 0, 'deduction' => 0];
+$dashboard['costs'] = is_array($dashboard['costs']) ? $dashboard['costs'] : [];
+foreach (['expense_total', 'allowances', 'bonuses', 'travel', 'other_cost'] as $costKey) {
+    $dashboard['costs'] += [$costKey => 0];
+}
+foreach (['trend', 'categories', 'departments', 'employees'] as $rowsKey) {
+    $dashboard[$rowsKey] = is_array($dashboard[$rowsKey]) ? $dashboard[$rowsKey] : [];
+}
+$filters = isset($filters) && is_array($filters) ? $filters : [];
+$filters += ['period' => $dashboard['period'], 'q' => '', 'department' => '', 'category' => '', 'status' => ''];
+$listing = isset($listing) && is_array($listing) ? $listing : [];
+$listing += ['rows' => [], 'total' => 0, 'pages' => 1];
+$listing['rows'] = is_array($listing['rows']) ? $listing['rows'] : [];
+$categories = isset($categories) && is_array($categories) ? $categories : [];
+$departments = isset($departments) && is_array($departments) ? $departments : [];
+$page = isset($page) ? max(1, (int) $page) : 1;
+$canCreate = isset($canCreate) && (bool) $canCreate;
 $period = $dashboard['period'];
 $previousPeriod = (new DateTimeImmutable($period . '-01'))->modify('-1 month')->format('Y-m');
 $usedPercent = $dashboard['budget_percent'];

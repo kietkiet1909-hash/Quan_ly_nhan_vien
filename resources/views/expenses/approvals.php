@@ -1,4 +1,11 @@
-<?php use App\Controllers\ExpenseController; ob_start(); ?>
+<?php
+use App\Controllers\ExpenseController;
+$listing = isset($listing) && is_array($listing) ? $listing : [];
+$listing += ['rows' => [], 'total' => 0, 'pages' => 1];
+$listing['rows'] = is_array($listing['rows']) ? $listing['rows'] : [];
+$page = isset($page) ? max(1, (int) $page) : 1;
+ob_start();
+?>
 <div class="page-heading"><div><div class="eyebrow">WORKFLOW</div><h1>Phê duyệt chi phí</h1><p class="muted">Chỉ hiển thị đề xuất đang chờ cấp duyệt mà bạn được phân quyền xử lý.</p></div><a class="button button-outline" href="<?= e(url('expenses')) ?>">← Tổng quan chi phí</a></div>
 <section class="panel expense-table-panel">
     <div class="panel-heading expense-table-heading"><div><h2>Hàng đợi phê duyệt</h2><p class="muted"><?= number_format($listing['total']) ?> đề xuất chờ xử lý</p></div></div>

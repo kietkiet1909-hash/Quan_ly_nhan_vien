@@ -1,4 +1,11 @@
-<?php ob_start(); ?>
+<?php
+$rows = isset($rows) && is_array($rows) ? $rows : [];
+$departments = isset($departments) && is_array($departments) ? $departments : [];
+$canManage = isset($canManage) ? (bool) $canManage : false;
+$year = isset($year) ? (int) $year : (int) date('Y');
+$month = isset($month) ? (int) $month : (int) date('n');
+ob_start();
+?>
 <div class="page-heading"><div><div class="eyebrow">KIỂM SOÁT CHI PHÍ</div><h1>Ngân sách nhân sự</h1><p class="muted">Theo dõi ngân sách tháng, năm và mức chi thực tế theo từng phạm vi.</p></div><a class="button button-outline" href="<?= e(url('expenses')) ?>">← Tổng quan chi phí</a></div>
 <form class="expense-period" method="get" action="<?= e(url('budgets')) ?>"><label for="budget-month">Kỳ xem</label><input id="budget-month" type="month" name="month" value="<?= e(sprintf('%04d-%02d',$year,$month)) ?>"><button class="button button-outline" type="submit">Cập nhật</button></form>
 <?php if($canManage): ?><section class="panel budget-editor"><div class="panel-heading"><div><h2>Thiết lập ngân sách</h2><p class="muted">Cập nhật ngân sách công ty hoặc phân bổ riêng cho phòng ban.</p></div></div><form class="form-grid budget-form" method="post" action="<?= e(url('budgets/save')) ?>"><?= csrf_field() ?>

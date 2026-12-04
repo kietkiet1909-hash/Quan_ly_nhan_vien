@@ -45,6 +45,12 @@ Các màn hình:
 
 Migration tạo các role `Ban giám đốc`, `Kế toán`, `Trưởng phòng` cùng quyền chi phí. Gán role cho user trong `user_roles`; liên kết tài khoản manager với hồ sơ nhân viên qua `employees.user_id`, rồi gán `departments.manager_employee_id` để giới hạn hàng đợi duyệt theo phòng ban. Quyền xem lương tách riêng (`expenses.payroll_view`); nhân viên chỉ xem giao dịch của chính mình. HR Staff không được cấp xem lương hoặc ngân sách công ty trong migration.
 
+## AI HR Assistant
+
+Chatbox cố định ở góc dưới màn hình. API `POST /assistant/ask` dùng CSRF và session đăng nhập; backend chỉ chạy các truy vấn phân tích định sẵn với prepared statements, không nhận SQL do mô hình/người dùng tạo và không gửi dữ liệu nhân sự tới dịch vụ AI bên ngoài. Bộ hiểu câu hỏi tiếng Việt chạy cục bộ theo ý định/cụm từ và hỗ trợ ngữ cảnh “còn tháng trước?”. Câu hỏi về lương cần `salary.view` hoặc `expenses.payroll_view`; nhân viên chỉ thấy hồ sơ của mình và trưởng phòng bị giới hạn phòng ban. Truy vấn lương được ghi nhật ký, không ghi nội dung câu hỏi hay số liệu lương.
+
+Có thể hỏi tổng quan/số nhân viên, phòng ban đông nhất, nhân viên mới nhất/thâm niên cao nhất, hợp đồng sắp hết hạn, nghỉ phép (có lương/không lương/ốm), vắng không phép, xu hướng tuyển mới, hoặc phân tích lương khi có quyền. Kết quả dạng bảng và biểu đồ thanh được dựng trong chat. Dữ liệu KPI và lịch lễ chưa có trong schema; trợ lý sẽ báo không khả dụng thay vì suy đoán. Số ngày nghỉ theo đơn tính ngày lịch bao gồm ngày đầu/cuối; tỷ lệ phòng ban là nhân viên có ghi nhận nghỉ trên số nhân viên hiện thuộc phòng ban, không phải tỷ lệ theo công ngày. Biến động ròng chưa tính được vì schema không lưu ngày nghỉ việc. Trợ lý hiện không xuất Excel/PDF và không dùng LLM bên ngoài.
+
 ## Bảo mật và giới hạn hiện tại
 
 - PDO prepared statements, CSRF, escape HTML, kiểm tra quyền backend, luồng phê duyệt có transaction và history/audit.
@@ -60,9 +66,6 @@ Migration tạo các role `Ban giám đốc`, `Kế toán`, `Trưởng phòng` c
 Get-ChildItem -Recurse -Filter *.php | ForEach-Object { php -l $_.FullName }
 ```
 
-Đã kiểm tra PHP syntax, import `database/schema.sql` vào database tạm, truy vấn dashboard/budget bằng fixture trong transaction rollback, phạm vi dữ liệu nhân viên và ẩn lương, trang `/expenses`, `/approvals`, `/budgets` cùng asset trên Apache local. Dữ liệu fixture được rollback; database cài mới không có tài khoản hoặc hồ sơ mẫu.
+Đã kiểm tra PHP syntax, import `database/schema.sql` vào database tạm, `php tests\assistant.php` (fixture transaction được rollback), phạm vi HR/manager/nhân viên và ẩn lương, dashboard/chat/API trên Apache local, trang `/expenses`, `/approvals`, `/budgets` cùng asset. Dữ liệu fixture được rollback; database cài mới không có tài khoản hoặc hồ sơ mẫu.
 
 Sao lưu/khôi phục database bằng `mysqldump`/`mysql` với `DB_PORT` đúng cấu hình; lưu bản backup ngoài thư mục Apache.
-=======
-# Quan_ly_nhan_vien
->>>>>>> 145bff5209a42d118dccfd6b840e3bb9e9b3ae6b

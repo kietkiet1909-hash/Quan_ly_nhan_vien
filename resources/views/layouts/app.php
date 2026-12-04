@@ -12,7 +12,9 @@ $active = $active ?? '';
     <title><?= e(($title ?? 'Tổng quan') . ' · ' . app_config('name')) ?></title>
     <link rel="stylesheet" href="<?= e(url('public/assets/css/app.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('public/assets/css/expenses.css')) ?>">
+    <link rel="stylesheet" href="<?= e(url('public/assets/css/assistant.css')) ?>">
     <script defer src="<?= e(url('public/assets/js/app.js')) ?>"></script>
+    <script defer src="<?= e(url('public/assets/js/assistant.js')) ?>"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -46,5 +48,6 @@ $active = $active ?? '';
         </div>
     </main>
 </div>
+<?php require ROOT_PATH . '/resources/views/assistant/chatbox.php'; ?>
 </body>
 </html>

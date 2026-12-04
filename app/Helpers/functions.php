@@ -114,7 +114,8 @@ function can(string $permission): bool
     if (in_array(current_user()['role'] ?? '', ['Super Admin', 'Admin'], true)) {
         return true;
     }
-    if (!array_key_exists($permission, $cache)) {
+    $cacheKey = (int) current_user()['id'] . ':' . $permission;
+    if (!array_key_exists($cacheKey, $cache)) {
         $stmt = db()->prepare(
             'SELECT 1 FROM user_roles ur
              JOIN role_permissions rp ON rp.role_id=ur.role_id
@@ -122,9 +123,9 @@ function can(string $permission): bool
              WHERE ur.user_id=? AND p.permission_key=? LIMIT 1'
         );
         $stmt->execute([current_user()['id'], $permission]);
-        $cache[$permission] = (bool) $stmt->fetchColumn();
+        $cache[$cacheKey] = (bool) $stmt->fetchColumn();
     }
-    return $cache[$permission];
+    return $cache[$cacheKey];
 }
 
 function require_permission(string $permission): void

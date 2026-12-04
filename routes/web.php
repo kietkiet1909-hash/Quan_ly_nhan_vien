@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use App\Core\Router;
 use App\Controllers\AuthController;
+use App\Controllers\AssistantController;
 use App\Controllers\CatalogController;
 use App\Controllers\DashboardController;
 use App\Controllers\EmployeeController;
@@ -13,6 +14,7 @@ $router->get('/', [DashboardController::class, 'index']);
 $router->get('/login', [AuthController::class, 'form']);
 $router->post('/login', [AuthController::class, 'login']);
 $router->post('/logout', [AuthController::class, 'logout']);
+$router->post('/assistant/ask', [AssistantController::class, 'ask']);
 $router->get('/password/change', [AuthController::class, 'passwordForm']);
 $router->post('/password/change', [AuthController::class, 'passwordUpdate']);
 $router->get('/employees', [EmployeeController::class, 'index']);

@@ -1,4 +1,9 @@
-<?php use App\Controllers\ExpenseController; ob_start(); ?>
+<?php
+use App\Controllers\ExpenseController;
+$expense = isset($expense) && is_array($expense) ? $expense : [];
+$history = isset($history) && is_array($history) ? $history : [];
+ob_start();
+?>
 <div class="page-heading"><div><div class="eyebrow"><a href="<?= e(url('expenses')) ?>">CHI PHÍ</a> / LỊCH SỬ</div><h1>Lịch sử phê duyệt</h1><p class="muted">Theo dõi từng bước xử lý, người thực hiện và ghi chú.</p></div><a class="button button-outline" href="<?= e(url('expenses')) ?>">← Quay lại</a></div>
 <section class="panel history-summary"><div><span>MÃ GIAO DỊCH</span><strong><?= e($expense['transaction_code']) ?></strong></div><div><span>NHÂN VIÊN</span><strong><?= e($expense['full_name']) ?> · <?= e($expense['employee_code']) ?></strong></div><div><span>CHI PHÍ</span><strong><?= e(money_vnd($expense['amount'])) ?></strong></div><div><span>TRẠNG THÁI</span><strong><span class="expense-status status-<?= e($expense['status']) ?>"><?= e(ExpenseController::statusLabel($expense['status'])) ?></span></strong></div></section>
 <section class="panel history-panel"><div class="panel-heading"><div><h2>Nhật ký xử lý</h2><p class="muted"><?= count($history) ?> mốc thời gian được lưu</p></div></div>

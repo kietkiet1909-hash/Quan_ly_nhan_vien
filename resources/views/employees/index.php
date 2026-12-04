@@ -1,4 +1,12 @@
-<?php ob_start(); ?>
+<?php
+$result = isset($result) && is_array($result) ? $result : [];
+$result += ['rows' => [], 'total' => 0, 'pages' => 1];
+$result['rows'] = is_array($result['rows']) ? $result['rows'] : [];
+$departments = isset($departments) && is_array($departments) ? $departments : [];
+$query = isset($query) && is_string($query) ? $query : '';
+$selectedDepartment = isset($selectedDepartment) ? $selectedDepartment : '';
+ob_start();
+?>
 <div class="page-heading"><div><div class="eyebrow">NHÂN SỰ</div><h1>Nhân viên</h1><p class="muted">Quản lý hồ sơ và thông tin đội ngũ của bạn.</p></div><div class="heading-actions"><?php if (can('reports.export')): ?><a class="button button-outline" href="<?= e(url('employees/export?' . http_build_query(['q'=>$query,'department'=>$selectedDepartment]))) ?>">↓ Xuất CSV</a><?php endif; ?><?php if (can('employees.create')): ?><a class="button button-primary" href="<?= e(url('employees/form')) ?>">＋ Thêm nhân viên</a><?php endif; ?></div></div>
 <section class="panel data-panel">
     <form class="filter-row" method="get" action="<?= e(url('employees')) ?>"><label class="search-box"><span>⌕</span><input type="search" name="q" value="<?= e($query) ?>" placeholder="Tìm tên, mã hoặc email..."></label><select name="department"><option value="">Tất cả phòng ban</option><?php foreach ($departments as $department): ?><option value="<?= (int) $department['id'] ?>" <?= $selectedDepartment == $department['id'] ? 'selected' : '' ?>><?= e($department['name']) ?></option><?php endforeach; ?></select><button class="button button-outline" type="submit">Lọc</button></form>
